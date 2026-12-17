@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prestige Calculator</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/prestige.js" defer></script>
+  <script src="js/calculator.js" defer></script>
+</head>
+<body>
+<div class="container fade-in">
+  <div class="header">
+    <h1>Prestige Calculator</h1>
+    <p class="subtitle">Find the balance and rewards for reaching your target Prestige.</p>
+    <nav class="calculator-nav" aria-label="Calculators">
+      <a href="index.html" aria-current="page">Target calculator</a>
+      <a href="budget.html">Budget calculator</a>
+    </nav>
+  </div>
+
+  <form id="targetForm">
+    <div class="card">
+      <div class="card-title">
+          <i class="fas fa-sliders-h"></i>
+          Calculator Settings
+      </div>
+
+      <div class="input-group">
+        <div class="input-field">
+          <label for="currentPres"><i class="fas fa-star-half-alt"></i> Current Prestige:</label>
+          <input type="text" id="currentPres" inputmode="numeric" pattern="[0-9]+" required value="0">
+        </div>
+
+        <div class="input-field">
+          <label for="targetPres"><i class="fas fa-star"></i> Target Prestige:</label>
+          <input type="text" id="targetPres" inputmode="numeric" pattern="[0-9]+" aria-describedby="targetError" required value="1">
+        </div>
+      </div>
+
+      <div class="hint">
+        <i class="fas fa-info-circle"></i>
+        For accurate results, make sure to enter a target prestige value greater than the current prestige.
+      </div>
+    </div>
+
+    <button type="submit" id="calcButton">
+      <i class="fas fa-calculator"></i>
+      Calculate
+    </button>
+    <p id="targetError" class="input-error" role="alert" hidden></p>
+  </form>
+
+  <div id="summarySection" hidden class="prestige-summary">
+    <div class="summary-card">
+      <div class="summary-icon level-icon"><i class="fas fa-level-up-alt"></i></div>
+      <div class="summary-title">Levels</div>
+      <div class="summary-value" id="summaryLevels">0</div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon money-icon"><i class="fas fa-coins"></i></div>
+      <div class="summary-title">Total Balance</div>
+      <div class="summary-value" id="summaryMoney">0</div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon token-icon"><i class="fas fa-gem"></i></div>
+      <div class="summary-title">Total Tokens</div>
+      <div class="summary-value" id="summaryTokens">0</div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon key-icon"><i class="fas fa-key"></i></div>
+      <div class="summary-title">Keys Earned</div>
+      <div class="summary-value" id="summaryKeys">0</div>
+    </div>
+  </div>
+  <p id="targetStatus" class="visually-hidden" role="status"></p>
+
+  <details class="result-container" id="resultBox" hidden>
+    <summary class="result-header">
+      <i class="fas fa-chart-line" aria-hidden="true"></i>
+      Detailed Results
+      <i class="fas fa-chevron-down toggle-icon" aria-hidden="true"></i>
+    </summary>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Prestige</th>
+            <th>Required Balance</th>
+            <th>Earned Tokens</th>
+            <th>Keys Earned</th>
+          </tr>
+        </thead>
+        <tbody id="resultTable"></tbody>
+        <tfoot id="resultTotals"></tfoot>
+      </table>
+    </div>
+    <div class="result-pagination" id="resultPagination" hidden>
+      <button type="button" id="previousResults">Previous</button>
+      <span id="resultRange" aria-live="polite"></span>
+      <button type="button" id="nextResults">Next</button>
+    </div>
+  </details>
+  <a href="../index.html" class="back-btn">
+  <i class="fas fa-arrow-left"></i> Back to Home
+</a>
+
+  <div class="footer">
+    © 2025 - Prestige Details Calculator | Developed by 0bilal and vMjram
+  </div>
+</div>
+</body>
+</html>

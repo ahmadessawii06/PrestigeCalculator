@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prestige Budget Calculator</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/prestige.js" defer></script>
+  <script src="js/budget.js" defer></script>
+</head>
+<body>
+<div class="container fade-in">
+  <div class="header">
+    <h1>Prestige Budget Calculator</h1>
+    <p class="subtitle">Find the highest Prestige you can reach with your balance.</p>
+    <nav class="calculator-nav" aria-label="Calculators">
+      <a href="index.html">Target calculator</a>
+      <a href="budget.html" aria-current="page">Budget calculator</a>
+    </nav>
+  </div>
+
+  <form id="budgetForm">
+    <div class="card">
+      <div class="card-title">
+        <i class="fas fa-sliders-h" aria-hidden="true"></i>
+        Calculator Settings
+      </div>
+      <div class="input-group">
+        <div class="input-field">
+          <label for="budgetPrestige"><i class="fas fa-star-half-alt" aria-hidden="true"></i> Current Prestige</label>
+          <input type="text" id="budgetPrestige" inputmode="numeric" pattern="[0-9]+" required value="0">
+        </div>
+        <div class="input-field">
+          <label for="availableBalance"><i class="fas fa-coins" aria-hidden="true"></i> Available Balance</label>
+          <input type="text" id="availableBalance" placeholder="e.g. 10T or 750B" aria-describedby="balanceHint budgetError" required>
+        </div>
+      </div>
+      <p class="hint" id="balanceHint">
+        <i class="fas fa-info-circle" aria-hidden="true"></i>
+        Use B for billions or T for trillions. Decimals are supported, for example 1.5T.
+      </p>
+    </div>
+    <button type="submit"><i class="fas fa-calculator" aria-hidden="true"></i> Calculate</button>
+    <p id="budgetError" class="input-error" role="alert" hidden></p>
+  </form>
+
+  <section id="budgetResults" aria-label="Budget results" hidden>
+    <div class="prestige-summary budget-summary">
+      <div class="summary-card">
+        <div class="summary-icon level-icon"><i class="fas fa-star" aria-hidden="true"></i></div>
+        <div class="summary-title">Prestige</div>
+        <div class="summary-value" id="reachablePrestige"></div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-icon level-icon"><i class="fas fa-level-up-alt" aria-hidden="true"></i></div>
+        <div class="summary-title">Levels Gained</div>
+        <div class="summary-value" id="budgetLevels"></div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-icon money-icon"><i class="fas fa-coins" aria-hidden="true"></i></div>
+        <div class="summary-title">Balance Spent</div>
+        <div class="summary-value" id="balanceSpent"></div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-icon key-icon"><i class="fas fa-wallet" aria-hidden="true"></i></div>
+        <div class="summary-title">Balance Left</div>
+        <div class="summary-value" id="balanceLeft"></div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-icon token-icon"><i class="fas fa-gem" aria-hidden="true"></i></div>
+        <div class="summary-title">Tokens Earned</div>
+        <div class="summary-value" id="budgetTokens"></div>
+      </div>
+    </div>
+    <p id="budgetNextLevel" class="hint"></p>
+  </section>
+  <p id="budgetStatus" class="visually-hidden" role="status"></p>
+
+  <div class="footer">
+    © 2025 - Prestige Details Calculator | Developed by 0bilal and vMjram
+  </div>
+</div>
+</body>
+</html>
