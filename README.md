@@ -4,6 +4,8 @@ Plan a Prestige upgrade from either direction. Enter a target to see its cost an
 
 Built with HTML, CSS, and vanilla JavaScript. Runs directly in your browser.
 
+[Open the live Prestige Calculator](https://ahmadessawii06.github.io/PrestigeCalculator/)
+
 ## Quick start
 
 Open `index.html` in your browser and use the tabs at the top to switch between calculators.
