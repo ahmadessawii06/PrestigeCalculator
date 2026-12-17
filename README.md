@@ -17,7 +17,7 @@ Open `index.html` in your browser and use the tabs at the top to switch between 
 
 Click **Calculate** or press **Enter** to run either calculator. In the budget calculator, **B** means billion and **T** means trillion. Decimal amounts such as `1.5T` are supported.
 
-The calculators work offline, including the dark theme, pixel icons, and bundled Monocraft font.
+The calculator works offline. Poppins and Font Awesome load from external CDNs when an internet connection is available.
 
 ## GitHub Pages
 
@@ -57,10 +57,8 @@ With **10T** at Prestige **56**, you can reach **71**. Those 15 levels cost **9.
 .
 ├── index.html          # Target calculator
 ├── budget.html         # Budget calculator
-├── assets/
-│   └── fonts/          # Monocraft font and license
 ├── css/
-│   └── styles.css      # Dark theme and responsive layout
+│   └── styles.css      # Layout, responsive styles, and animations
 ├── js/
 │   ├── prestige.js     # Shared cost, reward, and budget calculations
 │   ├── calculator.js   # Target results and expandable details
@@ -73,5 +71,3 @@ With **10T** at Prestige **56**, you can reach **71**. Those 15 levels cost **9.
 ## Credits
 
 Developed by **0bilal** and **vMjram**.
-
-The interface uses [Monocraft by Idrees Hassan](https://github.com/IdreesInc/Monocraft), distributed under the [SIL Open Font License 1.1](assets/fonts/Monocraft-OFL.txt).
