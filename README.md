@@ -17,6 +17,10 @@ Click **Calculate** or press **Enter** to run either calculator. In the budget c
 
 The calculator works offline. Poppins and Font Awesome load from external CDNs when an internet connection is available.
 
+## GitHub Pages
+
+In **Settings → Pages**, choose **Deploy from a branch** and select **main** and **/ (root)**. The static files are published directly, with `.nojekyll` to bypass Jekyll. Both calculators use relative paths so they work under the repository's Pages URL.
+
 ## Screenshots
 
 ### Calculator
